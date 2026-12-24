@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== BASE RESPONSIVE STYLES ===== */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Safe area support for mobile */
+  .safe-area-inset-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer components {
+  /* Card responsive */
+  .card {
+    @apply bg-white rounded-xl border shadow-sm;
+  }
+
+  /* Scrollable horizontal container */
+  .scroll-x {
+    @apply flex overflow-x-auto gap-3 pb-2 -mx-4 px-4;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Section card */
+  .section-card {
+    @apply rounded-xl border overflow-hidden;
+  }
+
+  /* Section header */
+  .section-header {
+    @apply px-4 py-3 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2;
+  }
+
+  /* Button mobile-friendly */
+  .btn {
+    @apply px-4 py-2.5 rounded-lg font-medium transition-all active:scale-95;
+    touch-action: manipulation;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  /* Form inputs mobile-friendly */
+  .input {
+    @apply w-full border border-slate-300 rounded-lg px-3 py-2.5 text-base focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none;
+  }
+
+  .select {
+    @apply w-full border border-slate-300 rounded-lg px-3 py-2.5 text-base bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none appearance-none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+
+  /* Transaction item */
+  .transaction-item {
+    @apply flex justify-between items-start text-sm py-2 px-2 -mx-2 rounded-lg hover:bg-slate-50 active:bg-slate-100 cursor-pointer;
+  }
+
+  /* Mobile menu animation */
+  .slide-up-enter {
+    transform: translateY(100%);
+  }
+  
+  .slide-up-enter-active {
+    transform: translateY(0);
+    transition: transform 0.3s ease-out;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Touch-friendly tap targets */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

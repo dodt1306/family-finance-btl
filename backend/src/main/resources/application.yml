@@ -1,0 +1,110 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: family-finance-backend
+  # 009 T095: bí mật chỉ đặt bằng biến môi trường hoặc file cục bộ không commit (xem application-local.example.yml).
+  # Thư mục chạy có thể là backend/ (IDE, mvnw) hoặc gốc repo (java -jar backend/target/...).
+  config:
+    import:
+      - optional:file:./application-local.yml
+      - optional:file:./backend/application-local.yml
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://192.168.1.100:5432/finance?currentSchema=finance1}
+    username: ${DB_USERNAME:appuser}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+  # 010 research R12: chỉ dùng khi app.mail.mode=smtp. Bí mật chỉ đặt bằng biến môi trường.
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+# JWT Configuration
+jwt:
+  # Base64 của khóa HMAC ≥ 32 byte, ví dụ: openssl rand -base64 48
+  secret: ${JWT_SECRET}
+  # 010: hạn token = hạn phiên (app.auth.session.*), không còn jwt.expiration.
+
+# 010: phiên đăng nhập, chống dò, lời mời, đặt lại mật khẩu (research R1, R6, R8, R11).
+app:
+  auth:
+    scheduler-enabled: true
+    session:
+      remember-days: ${APP_AUTH_SESSION_REMEMBER_DAYS:30}
+      default-hours: ${APP_AUTH_SESSION_DEFAULT_HOURS:24}
+      touch-minutes: 5
+    throttle:
+      login:        { max-attempts: 5,  window-minutes: 15, lock-minutes: 15 }
+      invite:       { max-attempts: 10, window-minutes: 15, lock-minutes: 15 }
+      availability: { max-attempts: 30, window-minutes: 5,  lock-minutes: 5 }
+    invitation:
+      ttl-days: 7
+      max-pending: 20
+    password-reset:
+      ttl-minutes: 60
+      max-per-hour: 3
+  mail:
+    # log: ghi thư ra log (mặc định khi phát triển); smtp: gửi thật qua spring.mail.*
+    mode: ${APP_MAIL_MODE:log}
+    from: ${MAIL_FROM:Family Finance <no-reply@localhost>}
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  health:
+    mail:
+      enabled: false
+
+gmail:
+  sync:
+    scheduler-enabled: true
+    tick-ms: 60000
+    email-concurrency: 2
+    max-list-ids: 2000
+    max-process-per-run: 200
+    max-auto-attempts: 3
+    lease-minutes: 10
+    retention-days: 90
+    state-ttl-minutes: 10
+
+google:
+  # 009: bí mật OAuth chỉ đặt bằng biến môi trường (FR-016). Xem backend/sql/README.md "Feature 009".
+  oauth:
+    client-id: ${GOOGLE_OAUTH_CLIENT_ID:}
+    client-secret: ${GOOGLE_OAUTH_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_OAUTH_REDIRECT_URI:https://home.choi.one/auth/callback}
+    # 009 T101: giao diện không phục vụ từ Spring (static/ đã gỡ) nên không còn http://localhost:8088.
+    allowed-return-origins: ${GOOGLE_OAUTH_ALLOWED_RETURN_ORIGINS:http://localhost:5173,http://192.168.10.45:5173,https://home.choi.one}
+    default-return-origin: ${GOOGLE_OAUTH_DEFAULT_RETURN_ORIGIN:https://home.choi.one}
+  ai:
+    api-key: ${GEMINI_API_KEY}
+    model: gemini-1.5-flash

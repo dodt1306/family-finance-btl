@@ -1,0 +1,34 @@
+# Node / frontend
+node_modules/
+dist/
+*.log
+.env*
+!.env.example
+!.env.production
+
+# Java / backend
+target/
+*.class
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Bản sao lưu DB (chứa dữ liệu thật) - không commit
+backup*.sql
+
+# Bí mật cục bộ của backend (009 T095) - chỉ commit file mẫu application-local.example.yml
+application-local.yml
+
+# Bản dump DB chứa dữ liệu thật và bản build cũ chứa bí mật - không commit
+/finance1.sql
+/backend/finance.sql
+/backend/public.sql
+/backend/*.jar
+
+# Báo cáo Word nộp riêng, không đưa lên repo
+*.docx

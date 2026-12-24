@@ -1,0 +1,35 @@
+# Mẫu cấu hình bí mật cho máy phát triển (009 T095).
+# Chép thành backend/application-local.yml (đã nằm trong .gitignore) rồi điền giá trị thật.
+# Khi triển khai, đặt các biến môi trường cùng tên thay cho file này:
+#   DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET, GEMINI_API_KEY, GOOGLE_OAUTH_*
+# Không bao giờ commit giá trị thật (constitution: Ràng buộc công nghệ).
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/finance?currentSchema=finance1
+    username: appuser
+    password: change-me
+  # 010: chỉ cần khi app.mail.mode=smtp (biến môi trường MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD)
+  mail:
+    host: smtp.example.com
+    port: 587
+    username: change-me
+    password: change-me
+
+# 010: log = ghi thư ra log backend (mặc định); smtp = gửi thật (APP_MAIL_MODE, MAIL_FROM)
+app:
+  mail:
+    mode: log
+    from: "Family Finance <no-reply@example.com>"
+
+jwt:
+  # Base64 của khóa HMAC ≥ 32 byte: openssl rand -base64 48
+  # Giá trị dưới chỉ là ví dụ hợp lệ về định dạng; thay bằng khóa ngẫu nhiên của bạn.
+  secret: Q0hBTkdFLU1FLXRoaXMtaXMtb25seS1hbi1leGFtcGxlLWp3dC1rZXktMDAwMDAw
+
+google:
+  ai:
+    api-key: change-me
+  oauth:
+    client-id: change-me.apps.googleusercontent.com
+    client-secret: change-me
